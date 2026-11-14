@@ -111,7 +111,7 @@ const Sig kSigs[] = {
 // ---------------------------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------------------------
-constexpr int kMaxNames = 32;
+constexpr int kMaxNames = 64;
 struct Config {
     bool enabled = true;
     float stealth = 40.0f, combat = 100.0f, clear = 100.0f, menu = 100.0f;  // % of each program's volume
