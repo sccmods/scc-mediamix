@@ -111,7 +111,7 @@ const Sig kSigs[] = {
 // ---------------------------------------------------------------------------------------------
 // Config
 // ---------------------------------------------------------------------------------------------
-constexpr int kMaxNames = 64;
+constexpr int kMaxNames = 96;
 struct Config {
     bool enabled = true;
     float stealth = 40.0f, combat = 100.0f, clear = 100.0f, menu = 100.0f;  // % of each program's volume
@@ -135,7 +135,7 @@ float Clamp(float v, float lo, float hi) { return v < lo ? lo : v > hi ? hi : v;
 
 int ParseNames(const char* s, char (*out)[64]) {
     int n = 0;
-    char buf[2048];
+    char buf[4096];
     snprintf(buf, sizeof(buf), "%s", s);
     for (char* tok = strtok(buf, ",;"); tok && n < kMaxNames; tok = strtok(nullptr, ",;")) {
         Trim(tok);
@@ -162,7 +162,7 @@ void LoadConfig() {
     c.minStage = GetPrivateProfileIntA("Media", "MinStage", 4, g_ini);
     if (c.minStage < 0) c.minStage = 0;
     if (c.minStage > 5) c.minStage = 5;
-    char buf[2048];
+    char buf[4096];
     GetPrivateProfileStringA("Media", "Apps", "", buf, sizeof(buf), g_ini);
     c.nApps = ParseNames(buf, c.apps);
     GetPrivateProfileStringA("Media", "Ignore", "", buf, sizeof(buf), g_ini);
@@ -197,6 +197,7 @@ bool Included(const char* exe) {
 volatile LONG g_targetPct = 10000;  // media volume target, 1/100 %
 volatile LONG g_fadeMs = 2000;      // ms for a full swing toward it
 volatile LONG g_mediaPlaying = 0;   // worker: some media program is playing
+volatile LONG g_musicDown = 0;      // game: soundtrack faded out for media
 volatile LONG g_listsChanged = 0;   // game: Apps / Ignore changed
 volatile LONG g_quit = 0;
 HANDLE g_wake = nullptr, g_done = nullptr;
@@ -210,6 +211,8 @@ constexpr double kMinRun = 1.0;      // s of sound before a program counts as pl
 constexpr double kGap = 0.6;         // s of silence that ends a run
 constexpr double kHold = 3.0;        // s a program still counts as playing after its sound stops
 constexpr float kUserMoved = 0.015f; // a volume this far from what we set was changed by the user
+constexpr double kEchoBack = 4.0;    // s: stopped while the soundtrack was out, playing again this soon
+constexpr int kEchoRuns = 3;         // that many times in a row: it plays the game's own sound back
 constexpr int kIdLen = 400;
 
 // What we know about one program's volume (session identifier: stable per program and device).
@@ -233,6 +236,8 @@ struct Session {
     float base, lastSet;   // the program's own volume, what we last set
     float mul;             // multiplier behind lastSet
     double runStart, lastSound;
+    double stopAt;         // when it last stopped with the soundtrack out, or -1e9
+    int echo;              // stop/start cycles in step with the soundtrack
     bool playing, seen;
 };
 constexpr int kMaxSessions = 64;
@@ -390,7 +395,7 @@ void Consider(IAudioSessionControl* c, float mul) {
         wcsncpy(s.inst, inst, kIdLen - 1);
         snprintf(s.exe, sizeof(s.exe), "%s", exe);
         s.seen = true;
-        s.runStart = s.lastSound = -1e9;
+        s.runStart = s.lastSound = s.stopAt = -1e9;
         int k = FindKnown(id, false, cur);
         s.lastSet = cur;
         if (k >= 0 && fabsf(cur - g_known[k].lastSet) <= kUserMoved && fabsf(cur - g_known[k].base) > 0.002f) {
@@ -489,7 +494,16 @@ bool Step(Session& s, float mul, double now) {
         s.lastSound = now;
     }
     bool playing = now - s.lastSound < kHold && s.lastSound - s.runStart >= kMinRun;
-    if (playing != s.playing) Log("%s %s", s.exe, playing ? "playing" : "stopped");
+    if (playing != s.playing) {
+        // A program that falls silent when the soundtrack fades and comes back with it is playing the
+        // game's sound back (capture monitoring, mixers): it never counts as media.
+        if (!playing) s.stopAt = g_musicDown ? now : -1e9;
+        else if (s.echo < kEchoRuns) {
+            s.echo = now - s.stopAt < kEchoBack ? s.echo + 1 : 0;
+            if (s.echo == kEchoRuns) Log("%s plays the game's own sound back; not counted as media", s.exe);
+        }
+        if (s.echo < kEchoRuns) Log("%s %s", s.exe, playing ? "playing" : "stopped");
+    }
     s.playing = playing;
     return true;
 }
@@ -532,7 +546,7 @@ DWORD WINAPI MediaThread(LPVOID) {
                 Drop(i);
                 continue;
             }
-            playing |= g_ses[i].playing;
+            playing |= g_ses[i].playing && g_ses[i].echo < kEchoRuns;
         }
         InterlockedExchange(&g_mediaPlaying, playing ? 1 : 0);
         if (g_knownDirty && now - lastSave >= 1.0) {
@@ -771,6 +785,7 @@ void Update(float realDt) {
     float musicTarget = g_cfg.enabled && g_cfg.muteMusic && playing ? 0.0f : 1.0f;
     float step = g_cfg.musicFade > 0.0f ? realDt / g_cfg.musicFade : 1.0f;
     g_musicMul += Clamp(musicTarget - g_musicMul, -step, step);
+    InterlockedExchange(&g_musicDown, g_musicMul < 0.05f ? 1 : 0);
     if (fabsf(g_musicMul - g_musicApplied) > 0.004f || (g_musicMul != g_musicApplied && g_musicMul == musicTarget))
         ApplyMusic();
 }

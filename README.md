@@ -5,7 +5,8 @@ sneak, one in combat (a guard knows where you are), one once no enemies are left
 menus. It fades between them. While your media plays, the game's own soundtrack fades out (a switch).
 
 Each program gets its own volume back when you leave the game or switch windows; after a crash, the next
-start puts it back. Voice chat programs are ignored. Only your own sound changes: safe in co-op, each
+start puts it back. Voice chat, recording and audio mixer programs are ignored, and so is any program that
+plays the game's own sound back. Only your own sound changes: safe in co-op, each
 player can set it differently.
 
 ## Install
