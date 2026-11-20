@@ -13,7 +13,6 @@ da=MEDIEMIX
 ru=МЕДИАМИКС
 uk=МЕДІАМІКС
 zh=媒体混音
-ar=مزج الوسائط
 
 en=Your own music follows the action and can replace the game's soundtrack.
 fr=Votre propre musique suit l'action et peut remplacer la bande-son du jeu.
@@ -27,7 +26,6 @@ da=Din egen musik følger handlingen og kan erstatte spillets soundtrack.
 ru=Ваша музыка подстраивается под происходящее и может заменить саундтрек игры.
 uk=Ваша музика підлаштовується під події і може замінити саундтрек гри.
 zh=你自己的音乐随战况变化，并可替代游戏原声。
-ar=موسيقاك تتبع الأحداث ويمكنها أن تحل محل موسيقى اللعبة.
 
 en=DYNAMIC
 fr=DYNAMIQUE
@@ -41,7 +39,6 @@ da=DYNAMISK
 ru=ДИНАМИЧНЫЙ
 uk=ДИНАМІЧНИЙ
 zh=动态
-ar=ديناميكي
 
 en=Quieter while you sneak, full in fights.
 fr=Plus bas en infiltration, à fond en combat.
@@ -55,7 +52,6 @@ da=Lavere, mens du sniger dig, fuld styrke i kamp.
 ru=Тише, пока вы крадетесь, в полную силу в бою.
 uk=Тихіше, коли ви крадетеся, на повну в боях.
 zh=潜行时音量较低，战斗时满音量。
-ar=أخفض أثناء التسلل، وكاملة في القتال.
 
 en=FIGHTS ONLY
 fr=COMBATS SEULEMENT
@@ -69,7 +65,6 @@ da=KUN KAMPE
 ru=ТОЛЬКО БОЙ
 uk=ЛИШЕ БОЇ
 zh=仅战斗
-ar=القتال فقط
 
 en=Silent while you sneak, full in fights.
 fr=Muet en infiltration, à fond en combat.
@@ -83,7 +78,6 @@ da=Lydløs, mens du sniger dig, fuld styrke i kamp.
 ru=Тишина, пока вы крадетесь, в полную силу в бою.
 uk=Тиша, коли ви крадетеся, на повну в боях.
 zh=潜行时静音，战斗时满音量。
-ar=صامتة أثناء التسلل، وكاملة في القتال.
 
 en=STEADY
 fr=CONSTANT
@@ -97,7 +91,6 @@ da=KONSTANT
 ru=РОВНЫЙ
 uk=РІВНИЙ
 zh=恒定
-ar=ثابت
 
 en=Full volume all the time.
 fr=Volume maximum en permanence.
@@ -111,7 +104,6 @@ da=Fuld lydstyrke hele tiden.
 ru=Всегда полная громкость.
 uk=Повна гучність весь час.
 zh=始终满音量。
-ar=صوت كامل طوال الوقت.
 
 en=BACKGROUND
 fr=ARRIÈRE-PLAN
@@ -125,7 +117,6 @@ da=BAGGRUND
 ru=ФОНОВЫЙ
 uk=ФОНОВИЙ
 zh=背景
-ar=خلفية
 
 en=Quiet, under the game's own music.
 fr=Discret, sous la musique du jeu.
@@ -139,7 +130,6 @@ da=Lavt, under spillets egen musik.
 ru=Тихо, под музыкой игры.
 uk=Тихо, під власною музикою гри.
 zh=音量较低，压在游戏音乐之下。
-ar=منخفضة، تحت موسيقى اللعبة.
 
 en=MEDIA VOLUME
 fr=VOLUME DES MÉDIAS
@@ -153,7 +143,6 @@ da=MEDIELYDSTYRKE
 ru=ГРОМКОСТЬ МЕДИА
 uk=ГУЧНІСТЬ МЕДІА
 zh=媒体音量
-ar=صوت الوسائط
 
 en=SOUNDTRACK
 fr=BANDE-SON
@@ -167,7 +156,6 @@ da=SOUNDTRACK
 ru=САУНДТРЕК
 uk=САУНДТРЕК
 zh=原声音乐
-ar=الموسيقى التصويرية
 
 en=ENABLE
 fr=ACTIVER
@@ -181,7 +169,6 @@ da=AKTIVÉR
 ru=ВКЛЮЧИТЬ
 uk=УВІМКНУТИ
 zh=启用
-ar=تفعيل
 
 en=Turns this mod's effect on.
 fr=Active l'effet de ce mod.
@@ -195,7 +182,6 @@ da=Slår moddens effekt til.
 ru=Включает эффект этого мода.
 uk=Вмикає дію цього моду.
 zh=开启此模组的效果。
-ar=يشغل تأثير هذا التعديل.
 
 en=STEALTH
 fr=FURTIVITÉ
@@ -209,7 +195,6 @@ da=SNIGEN
 ru=СКРЫТНОСТЬ
 uk=СКРАДАННЯ
 zh=潜行
-ar=التخفي
 
 en=SILENT
 fr=MUET
@@ -223,7 +208,6 @@ da=LYDLØS
 ru=ТИШИНА
 uk=ТИША
 zh=静音
-ar=صامت
 
 en=Media volume while you sneak.
 fr=Volume des médias pendant l'infiltration.
@@ -237,7 +221,6 @@ da=Medielydstyrke, mens du sniger dig.
 ru=Громкость медиа, пока вы крадетесь.
 uk=Гучність медіа, коли ви крадетеся.
 zh=潜行时的媒体音量。
-ar=صوت الوسائط أثناء التسلل.
 
 en=COMBAT
 fr=COMBAT
@@ -251,7 +234,6 @@ da=KAMP
 ru=БОЙ
 uk=БІЙ
 zh=战斗
-ar=القتال
 
 en=Media volume while guards fight you.
 fr=Volume des médias quand les gardes vous combattent.
@@ -265,7 +247,6 @@ da=Medielydstyrke, mens vagter kæmper mod dig.
 ru=Громкость медиа, пока охрана с вами сражается.
 uk=Гучність медіа, коли охоронці з вами б’ються.
 zh=与守卫交战时的媒体音量。
-ar=صوت الوسائط أثناء قتال الحراس لك.
 
 en=AREA CLEAR
 fr=ZONE NETTOYÉE
@@ -279,7 +260,6 @@ da=OMRÅDE RYDDET
 ru=ЗОНА ЗАЧИЩЕНА
 uk=ЗОНУ ЗАЧИЩЕНО
 zh=区域肃清
-ar=المنطقة خالية
 
 en=Media volume when no enemies are left.
 fr=Volume des médias quand il ne reste aucun ennemi.
@@ -293,7 +273,6 @@ da=Medielydstyrke, når der ikke er flere fjender.
 ru=Громкость медиа, когда врагов не осталось.
 uk=Гучність медіа, коли ворогів не лишилося.
 zh=没有剩余敌人时的媒体音量。
-ar=صوت الوسائط عند عدم بقاء أعداء.
 
 en=MENUS
 fr=MENUS
@@ -307,7 +286,6 @@ da=MENUER
 ru=МЕНЮ
 uk=МЕНЮ
 zh=菜单
-ar=القوائم
 
 en=Media volume in menus and pauses.
 fr=Volume des médias dans les menus et en pause.
@@ -321,7 +299,6 @@ da=Medielydstyrke i menuer og pauser.
 ru=Громкость медиа в меню и на паузе.
 uk=Гучність медіа в меню та на паузі.
 zh=菜单和暂停时的媒体音量。
-ar=صوت الوسائط في القوائم والإيقاف المؤقت.
 
 en=FADE TIME
 fr=DURÉE DU FONDU
@@ -335,7 +312,6 @@ da=OVERGANGSTID
 ru=ВРЕМЯ ПЕРЕХОДА
 uk=ЧАС ПЕРЕХОДУ
 zh=渐变时间
-ar=مدة التلاشي
 
 en=INSTANT
 fr=INSTANTANÉ
@@ -349,7 +325,6 @@ da=STRAKS
 ru=МГНОВЕННО
 uk=МИТТЄВО
 zh=即时
-ar=فوري
 
 en=How fast the media volume changes.
 fr=Vitesse à laquelle le volume des médias change.
@@ -363,7 +338,6 @@ da=Hvor hurtigt medielydstyrken ændres.
 ru=Как быстро меняется громкость медиа.
 uk=Як швидко змінюється гучність медіа.
 zh=媒体音量变化的速度。
-ar=سرعة تغير صوت الوسائط.
 
 en=COMBAT FADE
 fr=FONDU DE COMBAT
@@ -377,7 +351,6 @@ da=KAMPOVERGANG
 ru=ПЕРЕХОД В БОЙ
 uk=ПЕРЕХІД У БІЙ
 zh=战斗渐变
-ar=تلاشي القتال
 
 en=How fast it changes when combat starts.
 fr=Vitesse du changement quand le combat commence.
@@ -391,7 +364,6 @@ da=Hvor hurtigt den ændres, når kampen starter.
 ru=Как быстро она меняется в начале боя.
 uk=Як швидко вона змінюється на початку бою.
 zh=战斗开始时音量变化的速度。
-ar=سرعة تغيره عند بدء القتال.
 
 en=COMBAT HOLD
 fr=MAINTIEN DU COMBAT
@@ -405,7 +377,6 @@ da=KAMPEFTERSLÆB
 ru=ПРОДЛЕНИЕ БОЯ
 uk=ПОДОВЖЕННЯ БОЮ
 zh=战斗保持
-ar=استمرار القتال
 
 en=How long combat lasts after you vanish.
 fr=Durée du combat après votre disparition.
@@ -419,7 +390,6 @@ da=Hvor længe kampen varer, efter du er forsvundet.
 ru=Сколько длится бой после того, как вы скрылись.
 uk=Скільки триває бій після того, як ви зникли.
 zh=你脱离视线后战斗状态持续多久。
-ar=مدة استمرار القتال بعد اختفائك.
 
 en=COMBAT STARTS
 fr=DÉBUT DU COMBAT
@@ -433,7 +403,6 @@ da=KAMP STARTER
 ru=НАЧАЛО БОЯ
 uk=БІЙ ПОЧИНАЄТЬСЯ
 zh=战斗判定
-ar=بدء القتال
 
 en=GUARD KNOWS WHERE YOU ARE
 fr=UN GARDE SAIT OÙ VOUS ÊTES
@@ -447,7 +416,6 @@ da=VAGT VED HVOR DU ER
 ru=ОХРАННИК ЗНАЕТ, ГДЕ ВЫ
 uk=ОХОРОНЕЦЬ ЗНАЄ, ДЕ ВИ
 zh=守卫知道你的位置
-ar=الحارس يعرف مكانك
 
 en=GUARD SEES YOU
 fr=UN GARDE VOUS VOIT
@@ -461,7 +429,6 @@ da=VAGT SER DIG
 ru=ОХРАННИК ВИДИТ ВАС
 uk=ОХОРОНЕЦЬ БАЧИТЬ ВАС
 zh=守卫看见你
-ar=الحارس يراك
 
 en=When a fight counts as combat.
 fr=Quand un affrontement compte comme combat.
@@ -475,7 +442,6 @@ da=Hvornår en konfrontation tæller som kamp.
 ru=Когда стычка считается боем.
 uk=Коли сутичка вважається боєм.
 zh=何时将交火视为战斗。
-ar=متى تعد المواجهة قتالا.
 
 en=ONLY THESE APPS
 fr=SEULEMENT CES APPLIS
@@ -489,7 +455,6 @@ da=KUN DISSE APPS
 ru=ТОЛЬКО ЭТИ ПРИЛОЖЕНИЯ
 uk=ЛИШЕ ЦІ ПРОГРАМИ
 zh=仅限这些程序
-ar=هذه التطبيقات فقط
 
 en=Exe names to change, comma separated; empty = all.
 fr=Noms d'exe à modifier, séparés par des virgules ; vide = tous.
@@ -503,7 +468,6 @@ da=Exe-navne, der skal ændres, kommasepareret; tom = alle.
 ru=Имена exe-файлов через запятую, громкость которых меняется; пусто = все.
 uk=Назви exe-файлів, які змінювати, через кому; порожньо = усі.
 zh=要调整的 exe 名称，用逗号分隔；留空 = 全部。
-ar=أسماء ملفات exe المراد تغييرها، مفصولة بفواصل؛ فارغ = الكل.
 
 en=IGNORED APPS
 fr=APPLIS IGNORÉES
@@ -517,7 +481,6 @@ da=IGNOREREDE APPS
 ru=ИСКЛЮЧЕНИЯ
 uk=ІГНОРОВАНІ ПРОГРАМИ
 zh=忽略的程序
-ar=التطبيقات المتجاهلة
 
 en=Exe names never changed, comma separated.
 fr=Noms d'exe jamais modifiés, séparés par des virgules.
@@ -531,7 +494,6 @@ da=Exe-navne, der aldrig ændres, kommasepareret.
 ru=Имена exe-файлов через запятую, громкость которых не меняется.
 uk=Назви exe-файлів, які не змінювати, через кому.
 zh=永不调整的 exe 名称，用逗号分隔。
-ar=أسماء ملفات exe التي لا تتغير أبدا، مفصولة بفواصل.
 
 en=MUTE GAME MUSIC
 fr=COUPER LA MUSIQUE DU JEU
@@ -545,7 +507,6 @@ da=SLÅ SPILMUSIK FRA
 ru=ПРИГЛУШАТЬ МУЗЫКУ ИГРЫ
 uk=ПРИГЛУШУВАТИ МУЗИКУ ГРИ
 zh=静音游戏音乐
-ar=كتم موسيقى اللعبة
 
 en=The game's music fades out while your media plays.
 fr=La musique du jeu s'efface pendant la lecture de vos médias.
@@ -559,7 +520,6 @@ da=Spillets musik tones ud, mens dine medier spiller.
 ru=Музыка игры затихает, пока играют ваши медиа.
 uk=Музика гри стихає, поки грають ваші медіа.
 zh=播放你的媒体时，游戏音乐淡出。
-ar=تتلاشى موسيقى اللعبة أثناء تشغيل وسائطك.
 
 en=MUSIC FADE
 fr=FONDU MUSIQUE
@@ -573,7 +533,6 @@ da=MUSIKOVERGANG
 ru=ЗАТУХАНИЕ МУЗЫКИ
 uk=ЗГАСАННЯ МУЗИКИ
 zh=音乐渐变
-ar=تلاشي الموسيقى
 
 en=How fast the game's music fades.
 fr=Vitesse à laquelle la musique du jeu s'efface.
@@ -587,4 +546,3 @@ da=Hvor hurtigt spillets musik tones ud.
 ru=Как быстро затихает музыка игры.
 uk=Як швидко стихає музика гри.
 zh=游戏音乐淡出的速度。
-ar=سرعة تلاشي موسيقى اللعبة.
