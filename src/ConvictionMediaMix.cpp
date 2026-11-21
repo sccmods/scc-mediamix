@@ -1,4 +1,5 @@
-// ConvictionMediaMix - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe 1.04).
+// ConvictionMediaMix - Ultimate ASI Loader plugin for Splinter Cell: Conviction (PC, Conviction_game.exe:
+// retail 1.04 and the Ubisoft Connect 2015 build; the addresses in comments are retail).
 //
 // The music you play in other programs (a music player, a browser) follows the action: it fades to one
 // volume while you sneak, another in combat and another once no enemies are left in the area. While it
@@ -46,22 +47,48 @@ using scc::Trim;
 namespace {
 
 // ---------------------------------------------------------------------------------------------
-// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR)
+// Game addresses (Conviction_game.exe, image base 0x400000, no ASLR). Comments give retail 1.04
+// addresses; ResolveAddresses picks the running build's (0 = unknown build).
 // ---------------------------------------------------------------------------------------------
-constexpr DWORD VT_GameEngine = 0x010B7FEC;
+DWORD VT_GameEngine = 0;
 constexpr DWORD SLOT_Tick = 0x5C;              // void __thiscall(engine, float dt), ret 4
-constexpr DWORD FN_Tick = 0x0079F0D9;
-constexpr DWORD VT_AudioSub = 0x00F4A494;      // UDareAudioSubsystem
+DWORD FN_Tick = 0;
+DWORD VT_AudioSub = 0;                         // UDareAudioSubsystem
 constexpr DWORD SLOT_SetCategoryVolume = 0xBC; // __thiscall(sub, BYTE category, float dB), ret 8
-constexpr DWORD FN_SetCategoryVolume = 0x00472103;
-constexpr DWORD FN_SetBusVolume = 0x00B59660;  // __cdecl(bus, float dB)
+DWORD FN_SetCategoryVolume = 0;
+DWORD FN_SetBusVolume = 0;                     // __cdecl(bus, float dB)
 constexpr DWORD SUB_MusicBus = 0x188;
 constexpr int CAT_Music = 8;
-constexpr DWORD IAT_ExitProcess = 0x00F29258;
-constexpr DWORD FN_GetLevelInfo = 0x00592735;  // ALevelInfo* __cdecl()
-constexpr DWORD VT_LevelInfo = 0x01000FB4;
-constexpr DWORD VT_WarriorPerception = 0x0105094C;
-constexpr DWORD VT_UndercoverPerception = 0x01050B04;
+DWORD IAT_ExitProcess = 0;
+DWORD FN_GetLevelInfo = 0;                     // ALevelInfo* __cdecl()
+DWORD VT_LevelInfo = 0;                        // AEchelonLevelInfo
+DWORD VT_WarriorPerception = 0;
+DWORD VT_UndercoverPerception = 0;
+DWORD g_exeEnd = 0;                            // 0x400000 + SizeOfImage
+DWORD SIG_MusicBus = 0, SIG_SetBusCall = 0, SIG_MusicSlider = 0, SIG_AIPawns = 0, SIG_Mode = 0, SIG_Enemies = 0,
+      SIG_Stage = 0, SIG_Players = 0;
+
+void ResolveAddresses() {  //                   retail 1.04   Ubisoft 2015
+    VT_GameEngine = scc::VA(0x010B7FEC, 0x010B8044);
+    FN_Tick = scc::VA(0x0079F0D9, 0x0079F601);
+    VT_AudioSub = scc::VA(0x00F4A494, 0x00F4A4D4);
+    FN_SetCategoryVolume = scc::VA(0x00472103, 0x004726A9);
+    FN_SetBusVolume = scc::VA(0x00B59660, 0x00B59A60);
+    IAT_ExitProcess = scc::VA(0x00F29258, 0x00F29254);
+    FN_GetLevelInfo = scc::VA(0x00592735, 0x00592CA9);
+    VT_LevelInfo = scc::VA(0x01000FB4, 0x01000FEC);
+    VT_WarriorPerception = scc::VA(0x0105094C, 0x010509B4);
+    VT_UndercoverPerception = scc::VA(0x01050B04, 0x01050B6C);
+    g_exeEnd = scc::VA(0x01521000, 0x01522000);
+    SIG_MusicBus = scc::VA(0x00472170, 0x00472716);
+    SIG_SetBusCall = scc::VA(0x004721A5, 0x0047274B);
+    SIG_MusicSlider = scc::VA(0x004D8051, 0x004D8450);
+    SIG_AIPawns = scc::VA(0x006385AB, 0x0063876E);  // and the next four at the same distance
+    SIG_Mode = scc::VA(0x005F452E, 0x005F46F1);
+    SIG_Enemies = scc::VA(0x006B6A00, 0x006B6EA0);
+    SIG_Stage = scc::VA(0x006B8FB7, 0x006B9457);
+    SIG_Players = scc::VA(0x005915DD, 0x00591AF7);
+}
 
 constexpr DWORD LI_TimeSeconds = 0x688;
 constexpr DWORD LI_Game = 0x7FC;
@@ -85,27 +112,31 @@ constexpr DWORD ENEMY_Stage = 0x159;
 constexpr DWORD VSLOT_IsDead = 0x2D0;
 
 struct Sig {
-    DWORD va;
-    const char* hex;
+    const DWORD* va;     // + off
+    DWORD off;
+    const char* hex;     // retail 1.04
+    const char* hexUbi;  // Ubisoft 2015 (rel32 / absolute operands differ), null = same as retail
     const char* what;
 };
 const Sig kSigs[] = {
-    {FN_Tick, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", "UGameEngine::Tick"},
-    {FN_SetCategoryVolume, "55 8B EC F3 0F 10 15 68 9D F4 00 F3 0F 10 45 0C 0F 2F D0 76 05", "SetCategoryVolume"},
-    {0x00472170, "D9 45 0C 51 D9 1C 24 75 08 FF B1 88 01 00 00", "music bus +0x188"},
-    {0x004721A5, "E8 B6 74 6E 00 59 59 5D C2 08 00", "SetBusVolume call"},
-    {0x004D8051, "6A 08 8B C8 FF 92 BC 00 00 00", "music slider -> category 8"},
-    {FN_GetLevelInfo, "E8 29 05 20 00 85 C0 74 0C 8B 10 8B C8 FF 92 04 01 00 00", "GetLevelInfo"},
-    {0x006385AB, "8B 8E 68 0C 00 00", "LevelInfo+0xC68 AI pawn count"},
-    {0x006385C1, "8B 8E 64 0C 00 00", "LevelInfo+0xC64 AI pawns"},
-    {0x006385CE, "8B 81 38 0A 00 00", "pawn+0xA38 controller"},
-    {0x006385D8, "8B 80 E8 05 00 00", "controller+0x5E8 perception"},
-    {0x006385E2, "F6 80 A8 00 00 00 01", "perception+0xA8 bit0 active"},
-    {0x005F452E, "8B 81 68 05 00 00 C3", "perception+0x568 mode"},
-    {0x006B6A00, "53 56 8B B1 EC 00 00 00 33 C0 85 F6 57 7E 1F 8B B9 E8 00 00 00 8D 97 F8 00 00 00",
+    {&FN_Tick, 0, "55 8D 6C 24 8C 81 EC 0C 01 00 00 53 56 57 33 FF", nullptr, "UGameEngine::Tick"},
+    {&FN_SetCategoryVolume, 0, "55 8B EC F3 0F 10 15 68 9D F4 00 F3 0F 10 45 0C 0F 2F D0 76 05",
+     "55 8B EC F3 0F 10 15 B8 9D F4 00 F3 0F 10 45 0C 0F 2F D0 76 05", "SetCategoryVolume"},
+    {&SIG_MusicBus, 0, "D9 45 0C 51 D9 1C 24 75 08 FF B1 88 01 00 00", nullptr, "music bus +0x188"},
+    {&SIG_SetBusCall, 0, "E8 B6 74 6E 00 59 59 5D C2 08 00", "E8 10 73 6E 00 59 59 5D C2 08 00", "SetBusVolume call"},
+    {&SIG_MusicSlider, 0, "6A 08 8B C8 FF 92 BC 00 00 00", nullptr, "music slider -> category 8"},
+    {&FN_GetLevelInfo, 0, "E8 29 05 20 00 85 C0 74 0C 8B 10 8B C8 FF 92 04 01 00 00",
+     "E8 1E 02 20 00 85 C0 74 0C 8B 10 8B C8 FF 92 04 01 00 00", "GetLevelInfo"},
+    {&SIG_AIPawns, 0x00, "8B 8E 68 0C 00 00", nullptr, "LevelInfo+0xC68 AI pawn count"},
+    {&SIG_AIPawns, 0x16, "8B 8E 64 0C 00 00", nullptr, "LevelInfo+0xC64 AI pawns"},
+    {&SIG_AIPawns, 0x23, "8B 81 38 0A 00 00", nullptr, "pawn+0xA38 controller"},
+    {&SIG_AIPawns, 0x2D, "8B 80 E8 05 00 00", nullptr, "controller+0x5E8 perception"},
+    {&SIG_AIPawns, 0x37, "F6 80 A8 00 00 00 01", nullptr, "perception+0xA8 bit0 active"},
+    {&SIG_Mode, 0, "8B 81 68 05 00 00 C3", nullptr, "perception+0x568 mode"},
+    {&SIG_Enemies, 0, "53 56 8B B1 EC 00 00 00 33 C0 85 F6 57 7E 1F 8B B9 E8 00 00 00 8D 97 F8 00 00 00", nullptr,
      "perception enemy infos"},
-    {0x006B8FB7, "0F B6 80 59 01 00 00", "enemy info +0x159 stage"},
-    {0x005915DD, "8B 81 FC 07 00 00 05 C0 03 00 00 C3", "LevelInfo+0x7FC game, +0x3C0 players"},
+    {&SIG_Stage, 0, "0F B6 80 59 01 00 00", nullptr, "enemy info +0x159 stage"},
+    {&SIG_Players, 0, "8B 81 FC 07 00 00 05 C0 03 00 00 C3", nullptr, "LevelInfo+0x7FC game, +0x3C0 players"},
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -575,7 +606,7 @@ DWORD WINAPI MediaThread(LPVOID) {
 // ---------------------------------------------------------------------------------------------
 using SetCatFn = int(__fastcall*)(BYTE* sub, void*, int cat, float db);
 using SetBusFn = int(__cdecl*)(DWORD bus, float db);
-SetCatFn g_origSetCat = reinterpret_cast<SetCatFn>(FN_SetCategoryVolume);
+SetCatFn g_origSetCat = nullptr;  // FN_SetCategoryVolume or another mod's hook (Install)
 BYTE* g_sub = nullptr;      // audio subsystem the game set the music on
 float g_musicDb = 0.0f;     // the game's own music value (-96..0, before the x0.25)
 bool g_musicSeen = false;
@@ -791,7 +822,7 @@ void Update(float realDt) {
 }
 
 using TickFn = void(__fastcall*)(BYTE* eng, void*, float dt);
-TickFn g_origTick = reinterpret_cast<TickFn>(FN_Tick);
+TickFn g_origTick = nullptr;  // FN_Tick or another mod's hook (Install)
 
 void __fastcall Hook_Tick(BYTE* eng, void* edx, float dt) {
     __try {
@@ -822,17 +853,25 @@ void WINAPI Hook_ExitProcess(UINT code) {
 // ---------------------------------------------------------------------------------------------
 // Install
 // ---------------------------------------------------------------------------------------------
-bool InExe(DWORD a) { return a >= 0x400000 && a < 0x1521000; }
+bool InExe(DWORD a) { return a >= 0x400000 && a < g_exeEnd; }
 
 bool Install() {
     if (GetModuleHandleA(nullptr) != reinterpret_cast<HMODULE>(0x400000)) {
         Log("Unexpected image base; disabled");
         return false;
     }
+    int build = scc::GameBuild();
+    Log("Game build: %s", scc::BuildName(build));
+    ResolveAddresses();
+    if (!FN_Tick) {
+        Log("Not available on %s", scc::BuildName(build));
+        return false;
+    }
+    bool ubi = build == scc::BUILD_UBI2015;
     bool ok = true;
     for (const Sig& s : kSigs)
-        if (!CheckBytes(s.va, s.hex)) {
-            Log("Signature mismatch at %08lX (%s)", s.va, s.what);
+        if (!CheckBytes(*s.va + s.off, ubi && s.hexUbi ? s.hexUbi : s.hex)) {
+            Log("Signature mismatch at %08lX (%s)", *s.va + s.off, s.what);
             ok = false;
         }
     const DWORD* eng = reinterpret_cast<const DWORD*>(VT_GameEngine);
