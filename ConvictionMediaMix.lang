@@ -1,0 +1,548 @@
+# ConvictionMediaMix: the INI's ;@ text in every language the mod manager offers. UTF-8.
+# One group per English text (en=...), then each language. check-ini lists what is missing.
+
+en=MEDIA MIX
+fr=MIXAGE MÉDIA
+it=MIX MULTIMEDIALE
+de=MEDIEN-MIX
+es=MEZCLA MULTIMEDIA
+nb=MEDIEMIKS
+nl=MEDIAMIX
+sv=MEDIAMIX
+da=MEDIEMIX
+ru=МЕДИАМИКС
+uk=МЕДІАМІКС
+zh=媒体混音
+
+en=Your own music follows the action and can replace the game's soundtrack.
+fr=Votre propre musique suit l'action et peut remplacer la bande-son du jeu.
+it=La tua musica segue l'azione e può sostituire la colonna sonora del gioco.
+de=Deine eigene Musik folgt dem Geschehen und kann den Soundtrack des Spiels ersetzen.
+es=Tu propia música sigue la acción y puede sustituir a la banda sonora del juego.
+nb=Din egen musikk følger handlingen og kan erstatte spillets lydspor.
+nl=Je eigen muziek volgt de actie en kan de soundtrack van de game vervangen.
+sv=Din egen musik följer händelserna och kan ersätta spelets musik.
+da=Din egen musik følger handlingen og kan erstatte spillets soundtrack.
+ru=Ваша музыка подстраивается под происходящее и может заменить саундтрек игры.
+uk=Ваша музика підлаштовується під події і може замінити саундтрек гри.
+zh=你自己的音乐随战况变化，并可替代游戏原声。
+
+en=DYNAMIC
+fr=DYNAMIQUE
+it=DINAMICO
+de=DYNAMISCH
+es=DINÁMICO
+nb=DYNAMISK
+nl=DYNAMISCH
+sv=DYNAMISK
+da=DYNAMISK
+ru=ДИНАМИЧНЫЙ
+uk=ДИНАМІЧНИЙ
+zh=动态
+
+en=Quieter while you sneak, full in fights.
+fr=Plus bas en infiltration, à fond en combat.
+it=Più bassa quando ti muovi furtivo, piena negli scontri.
+de=Leiser beim Schleichen, voll im Kampf.
+es=Más bajo en sigilo, al máximo en los combates.
+nb=Lavere mens du sniker deg, fullt i kamp.
+nl=Zachter als je sluipt, vol in gevechten.
+sv=Tystare när du smyger, full volym i strider.
+da=Lavere, mens du sniger dig, fuld styrke i kamp.
+ru=Тише, пока вы крадетесь, в полную силу в бою.
+uk=Тихіше, коли ви крадетеся, на повну в боях.
+zh=潜行时音量较低，战斗时满音量。
+
+en=FIGHTS ONLY
+fr=COMBATS SEULEMENT
+it=SOLO SCONTRI
+de=NUR IM KAMPF
+es=SOLO COMBATES
+nb=BARE KAMP
+nl=ALLEEN IN GEVECHTEN
+sv=BARA STRIDER
+da=KUN KAMPE
+ru=ТОЛЬКО БОЙ
+uk=ЛИШЕ БОЇ
+zh=仅战斗
+
+en=Silent while you sneak, full in fights.
+fr=Muet en infiltration, à fond en combat.
+it=Muta quando ti muovi furtivo, piena negli scontri.
+de=Stumm beim Schleichen, voll im Kampf.
+es=Silenciado en sigilo, al máximo en los combates.
+nb=Stille mens du sniker deg, fullt i kamp.
+nl=Stil als je sluipt, vol in gevechten.
+sv=Tyst när du smyger, full volym i strider.
+da=Lydløs, mens du sniger dig, fuld styrke i kamp.
+ru=Тишина, пока вы крадетесь, в полную силу в бою.
+uk=Тиша, коли ви крадетеся, на повну в боях.
+zh=潜行时静音，战斗时满音量。
+
+en=STEADY
+fr=CONSTANT
+it=COSTANTE
+de=KONSTANT
+es=CONSTANTE
+nb=JEVN
+nl=CONSTANT
+sv=JÄMN
+da=KONSTANT
+ru=РОВНЫЙ
+uk=РІВНИЙ
+zh=恒定
+
+en=Full volume all the time.
+fr=Volume maximum en permanence.
+it=Volume pieno in ogni momento.
+de=Immer volle Lautstärke.
+es=Volumen máximo todo el tiempo.
+nb=Fullt volum hele tiden.
+nl=Altijd vol volume.
+sv=Full volym hela tiden.
+da=Fuld lydstyrke hele tiden.
+ru=Всегда полная громкость.
+uk=Повна гучність весь час.
+zh=始终满音量。
+
+en=BACKGROUND
+fr=ARRIÈRE-PLAN
+it=SOTTOFONDO
+de=HINTERGRUND
+es=DE FONDO
+nb=BAKGRUNN
+nl=ACHTERGROND
+sv=BAKGRUND
+da=BAGGRUND
+ru=ФОНОВЫЙ
+uk=ФОНОВИЙ
+zh=背景
+
+en=Quiet, under the game's own music.
+fr=Discret, sous la musique du jeu.
+it=Bassa, sotto la musica del gioco.
+de=Leise, unter der Musik des Spiels.
+es=Bajo, por debajo de la música del juego.
+nb=Lavt, under spillets egen musikk.
+nl=Zacht, onder de eigen muziek van de game.
+sv=Låg volym, under spelets egen musik.
+da=Lavt, under spillets egen musik.
+ru=Тихо, под музыкой игры.
+uk=Тихо, під власною музикою гри.
+zh=音量较低，压在游戏音乐之下。
+
+en=MEDIA VOLUME
+fr=VOLUME DES MÉDIAS
+it=VOLUME MULTIMEDIA
+de=MEDIENLAUTSTÄRKE
+es=VOLUMEN MULTIMEDIA
+nb=MEDIEVOLUM
+nl=MEDIAVOLUME
+sv=MEDIAVOLYM
+da=MEDIELYDSTYRKE
+ru=ГРОМКОСТЬ МЕДИА
+uk=ГУЧНІСТЬ МЕДІА
+zh=媒体音量
+
+en=SOUNDTRACK
+fr=BANDE-SON
+it=COLONNA SONORA
+de=SOUNDTRACK
+es=BANDA SONORA
+nb=LYDSPOR
+nl=SOUNDTRACK
+sv=SPELMUSIK
+da=SOUNDTRACK
+ru=САУНДТРЕК
+uk=САУНДТРЕК
+zh=原声音乐
+
+en=ENABLE
+fr=ACTIVER
+it=ATTIVA
+de=AKTIVIEREN
+es=ACTIVAR
+nb=AKTIVER
+nl=INSCHAKELEN
+sv=AKTIVERA
+da=AKTIVÉR
+ru=ВКЛЮЧИТЬ
+uk=УВІМКНУТИ
+zh=启用
+
+en=Turns this mod's effect on.
+fr=Active l'effet de ce mod.
+it=Attiva l'effetto di questa mod.
+de=Schaltet die Mod ein.
+es=Activa el efecto de este mod.
+nb=Slår på effekten av modden.
+nl=Schakelt het effect van deze mod in.
+sv=Slår på moddens effekt.
+da=Slår moddens effekt til.
+ru=Включает эффект этого мода.
+uk=Вмикає дію цього моду.
+zh=开启此模组的效果。
+
+en=STEALTH
+fr=FURTIVITÉ
+it=FURTIVITÀ
+de=SCHLEICHEN
+es=SIGILO
+nb=SNIKING
+nl=SLUIPEN
+sv=SMYG
+da=SNIGEN
+ru=СКРЫТНОСТЬ
+uk=СКРАДАННЯ
+zh=潜行
+
+en=SILENT
+fr=MUET
+it=MUTO
+de=STUMM
+es=SILENCIO
+nb=STILLE
+nl=STIL
+sv=TYST
+da=LYDLØS
+ru=ТИШИНА
+uk=ТИША
+zh=静音
+
+en=Media volume while you sneak.
+fr=Volume des médias pendant l'infiltration.
+it=Volume multimediale quando ti muovi furtivo.
+de=Medienlautstärke beim Schleichen.
+es=Volumen multimedia en sigilo.
+nb=Medievolum mens du sniker deg.
+nl=Mediavolume als je sluipt.
+sv=Mediavolym när du smyger.
+da=Medielydstyrke, mens du sniger dig.
+ru=Громкость медиа, пока вы крадетесь.
+uk=Гучність медіа, коли ви крадетеся.
+zh=潜行时的媒体音量。
+
+en=COMBAT
+fr=COMBAT
+it=COMBATTIMENTO
+de=KAMPF
+es=COMBATE
+nb=KAMP
+nl=GEVECHT
+sv=STRID
+da=KAMP
+ru=БОЙ
+uk=БІЙ
+zh=战斗
+
+en=Media volume while guards fight you.
+fr=Volume des médias quand les gardes vous combattent.
+it=Volume multimediale mentre le guardie ti combattono.
+de=Medienlautstärke, während Wachen dich bekämpfen.
+es=Volumen multimedia mientras los guardias te combaten.
+nb=Medievolum mens vakter kjemper mot deg.
+nl=Mediavolume als bewakers met je vechten.
+sv=Mediavolym när vakter strider mot dig.
+da=Medielydstyrke, mens vagter kæmper mod dig.
+ru=Громкость медиа, пока охрана с вами сражается.
+uk=Гучність медіа, коли охоронці з вами б’ються.
+zh=与守卫交战时的媒体音量。
+
+en=AREA CLEAR
+fr=ZONE NETTOYÉE
+it=AREA LIBERA
+de=GEBIET SICHER
+es=ZONA DESPEJADA
+nb=OMRÅDE KLARERT
+nl=GEBIED VEILIG
+sv=OMRÅDET RENSAT
+da=OMRÅDE RYDDET
+ru=ЗОНА ЗАЧИЩЕНА
+uk=ЗОНУ ЗАЧИЩЕНО
+zh=区域肃清
+
+en=Media volume when no enemies are left.
+fr=Volume des médias quand il ne reste aucun ennemi.
+it=Volume multimediale quando non restano nemici.
+de=Medienlautstärke, wenn keine Gegner mehr übrig sind.
+es=Volumen multimedia cuando no quedan enemigos.
+nb=Medievolum når ingen fiender er igjen.
+nl=Mediavolume als er geen vijanden meer zijn.
+sv=Mediavolym när inga fiender finns kvar.
+da=Medielydstyrke, når der ikke er flere fjender.
+ru=Громкость медиа, когда врагов не осталось.
+uk=Гучність медіа, коли ворогів не лишилося.
+zh=没有剩余敌人时的媒体音量。
+
+en=MENUS
+fr=MENUS
+it=MENU
+de=MENÜS
+es=MENÚS
+nb=MENYER
+nl=MENU'S
+sv=MENYER
+da=MENUER
+ru=МЕНЮ
+uk=МЕНЮ
+zh=菜单
+
+en=Media volume in menus and pauses.
+fr=Volume des médias dans les menus et en pause.
+it=Volume multimediale nei menu e in pausa.
+de=Medienlautstärke in Menüs und Pausen.
+es=Volumen multimedia en los menús y las pausas.
+nb=Medievolum i menyer og pauser.
+nl=Mediavolume in menu's en pauzes.
+sv=Mediavolym i menyer och pauser.
+da=Medielydstyrke i menuer og pauser.
+ru=Громкость медиа в меню и на паузе.
+uk=Гучність медіа в меню та на паузі.
+zh=菜单和暂停时的媒体音量。
+
+en=FADE TIME
+fr=DURÉE DU FONDU
+it=DURATA DISSOLVENZA
+de=ÜBERGANGSZEIT
+es=TIEMPO DE FUNDIDO
+nb=TONETID
+nl=OVERGANGSTIJD
+sv=TONINGSTID
+da=OVERGANGSTID
+ru=ВРЕМЯ ПЕРЕХОДА
+uk=ЧАС ПЕРЕХОДУ
+zh=渐变时间
+
+en=INSTANT
+fr=INSTANTANÉ
+it=ISTANTANEA
+de=SOFORT
+es=INSTANTÁNEO
+nb=UMIDDELBART
+nl=DIRECT
+sv=DIREKT
+da=STRAKS
+ru=МГНОВЕННО
+uk=МИТТЄВО
+zh=即时
+
+en=How fast the media volume changes.
+fr=Vitesse à laquelle le volume des médias change.
+it=Velocità di cambio del volume multimediale.
+de=Wie schnell sich die Medienlautstärke ändert.
+es=Rapidez con la que cambia el volumen multimedia.
+nb=Hvor fort medievolumet endres.
+nl=Hoe snel het mediavolume verandert.
+sv=Hur snabbt mediavolymen ändras.
+da=Hvor hurtigt medielydstyrken ændres.
+ru=Как быстро меняется громкость медиа.
+uk=Як швидко змінюється гучність медіа.
+zh=媒体音量变化的速度。
+
+en=COMBAT FADE
+fr=FONDU DE COMBAT
+it=TRANSIZIONE SCONTRO
+de=KAMPFÜBERGANG
+es=FUNDIDO EN COMBATE
+nb=KAMPTONING
+nl=OVERGANG GEVECHT
+sv=STRIDSTONING
+da=KAMPOVERGANG
+ru=ПЕРЕХОД В БОЙ
+uk=ПЕРЕХІД У БІЙ
+zh=战斗渐变
+
+en=How fast it changes when combat starts.
+fr=Vitesse du changement quand le combat commence.
+it=Velocità di cambio all'inizio di un combattimento.
+de=Wie schnell sie sich bei Kampfbeginn ändert.
+es=Rapidez del cambio cuando empieza el combate.
+nb=Hvor fort det endres når kamp starter.
+nl=Hoe snel het verandert als een gevecht begint.
+sv=Hur snabbt den ändras när striden börjar.
+da=Hvor hurtigt den ændres, når kampen starter.
+ru=Как быстро она меняется в начале боя.
+uk=Як швидко вона змінюється на початку бою.
+zh=战斗开始时音量变化的速度。
+
+en=COMBAT HOLD
+fr=MAINTIEN DU COMBAT
+it=DURATA SCONTRO
+de=KAMPFNACHLAUF
+es=DURACIÓN DEL COMBATE
+nb=KAMPVARIGHET
+nl=GEVECHT AANHOUDEN
+sv=STRIDEN DRÖJER KVAR
+da=KAMPEFTERSLÆB
+ru=ПРОДЛЕНИЕ БОЯ
+uk=ПОДОВЖЕННЯ БОЮ
+zh=战斗保持
+
+en=How long combat lasts after you vanish.
+fr=Durée du combat après votre disparition.
+it=Quanto dura il combattimento dopo che sparisci.
+de=Wie lange der Kampf andauert, nachdem du verschwunden bist.
+es=Cuánto dura el combate después de que desaparezcas.
+nb=Hvor lenge kampen varer etter at du forsvinner.
+nl=Hoe lang het gevecht duurt nadat je verdwenen bent.
+sv=Hur länge striden varar efter att du har försvunnit.
+da=Hvor længe kampen varer, efter du er forsvundet.
+ru=Сколько длится бой после того, как вы скрылись.
+uk=Скільки триває бій після того, як ви зникли.
+zh=你脱离视线后战斗状态持续多久。
+
+en=COMBAT STARTS
+fr=DÉBUT DU COMBAT
+it=INIZIO SCONTRO
+de=KAMPF BEGINNT
+es=INICIO DEL COMBATE
+nb=KAMP STARTER
+nl=GEVECHT BEGINT
+sv=STRIDEN BÖRJAR
+da=KAMP STARTER
+ru=НАЧАЛО БОЯ
+uk=БІЙ ПОЧИНАЄТЬСЯ
+zh=战斗判定
+
+en=GUARD KNOWS WHERE YOU ARE
+fr=UN GARDE SAIT OÙ VOUS ÊTES
+it=LA GUARDIA SA DOVE SEI
+de=WACHE KENNT DEINE POSITION
+es=EL GUARDIA SABE DÓNDE ESTÁS
+nb=VAKT VET HVOR DU ER
+nl=BEWAKER WEET WAAR JE BENT
+sv=VAKT VET VAR DU ÄR
+da=VAGT VED HVOR DU ER
+ru=ОХРАННИК ЗНАЕТ, ГДЕ ВЫ
+uk=ОХОРОНЕЦЬ ЗНАЄ, ДЕ ВИ
+zh=守卫知道你的位置
+
+en=GUARD SEES YOU
+fr=UN GARDE VOUS VOIT
+it=LA GUARDIA TI VEDE
+de=WACHE SIEHT DICH
+es=EL GUARDIA TE VE
+nb=VAKT SER DEG
+nl=BEWAKER ZIET JE
+sv=VAKT SER DIG
+da=VAGT SER DIG
+ru=ОХРАННИК ВИДИТ ВАС
+uk=ОХОРОНЕЦЬ БАЧИТЬ ВАС
+zh=守卫看见你
+
+en=When a fight counts as combat.
+fr=Quand un affrontement compte comme combat.
+it=Quando uno scontro conta come combattimento.
+de=Ab wann ein Gefecht als Kampf zählt.
+es=Cuándo cuenta una pelea como combate.
+nb=Når en konfrontasjon regnes som kamp.
+nl=Wanneer een vechtpartij als gevecht telt.
+sv=När en konfrontation räknas som strid.
+da=Hvornår en konfrontation tæller som kamp.
+ru=Когда стычка считается боем.
+uk=Коли сутичка вважається боєм.
+zh=何时将交火视为战斗。
+
+en=ONLY THESE APPS
+fr=SEULEMENT CES APPLIS
+it=SOLO QUESTE APP
+de=NUR DIESE APPS
+es=SOLO ESTAS APLICACIONES
+nb=BARE DISSE APPENE
+nl=ALLEEN DEZE APPS
+sv=BARA DESSA PROGRAM
+da=KUN DISSE APPS
+ru=ТОЛЬКО ЭТИ ПРИЛОЖЕНИЯ
+uk=ЛИШЕ ЦІ ПРОГРАМИ
+zh=仅限这些程序
+
+en=Exe names to change, comma separated; empty = all.
+fr=Noms d'exe à modifier, séparés par des virgules ; vide = tous.
+it=Nomi exe da modificare, separati da virgola; vuoto = tutte.
+de=Zu ändernde Exe-Namen, durch Komma getrennt; leer = alle.
+es=Nombres de exe que se cambian, separados por comas; vacío = todos.
+nb=Exe-navn som skal endres, kommaseparert; tom = alle.
+nl=Exe-namen om aan te passen, gescheiden door komma's; leeg = alle.
+sv=Exe-namn som ska ändras, kommaseparerade; tomt = alla.
+da=Exe-navne, der skal ændres, kommasepareret; tom = alle.
+ru=Имена exe-файлов через запятую, громкость которых меняется; пусто = все.
+uk=Назви exe-файлів, які змінювати, через кому; порожньо = усі.
+zh=要调整的 exe 名称，用逗号分隔；留空 = 全部。
+
+en=IGNORED APPS
+fr=APPLIS IGNORÉES
+it=APP IGNORATE
+de=IGNORIERTE APPS
+es=APLICACIONES IGNORADAS
+nb=IGNORERTE APPER
+nl=GENEGEERDE APPS
+sv=IGNORERADE PROGRAM
+da=IGNOREREDE APPS
+ru=ИСКЛЮЧЕНИЯ
+uk=ІГНОРОВАНІ ПРОГРАМИ
+zh=忽略的程序
+
+en=Exe names never changed, comma separated.
+fr=Noms d'exe jamais modifiés, séparés par des virgules.
+it=Nomi exe mai modificati, separati da virgola.
+de=Exe-Namen, die nie geändert werden, durch Komma getrennt.
+es=Nombres de exe que nunca se cambian, separados por comas.
+nb=Exe-navn som aldri endres, kommaseparert.
+nl=Exe-namen die nooit worden aangepast, gescheiden door komma's.
+sv=Exe-namn som aldrig ändras, kommaseparerade.
+da=Exe-navne, der aldrig ændres, kommasepareret.
+ru=Имена exe-файлов через запятую, громкость которых не меняется.
+uk=Назви exe-файлів, які не змінювати, через кому.
+zh=永不调整的 exe 名称，用逗号分隔。
+
+en=MUTE GAME MUSIC
+fr=COUPER LA MUSIQUE DU JEU
+it=SILENZIA MUSICA GIOCO
+de=SPIELMUSIK STUMM
+es=SILENCIAR MÚSICA
+nb=DEMP SPILLMUSIKK
+nl=GAMEMUZIEK DEMPEN
+sv=STÄNG AV SPELMUSIK
+da=SLÅ SPILMUSIK FRA
+ru=ПРИГЛУШАТЬ МУЗЫКУ ИГРЫ
+uk=ПРИГЛУШУВАТИ МУЗИКУ ГРИ
+zh=静音游戏音乐
+
+en=The game's music fades out while your media plays.
+fr=La musique du jeu s'efface pendant la lecture de vos médias.
+it=La musica del gioco sfuma mentre riproduci i tuoi media.
+de=Die Musik des Spiels wird ausgeblendet, während deine Medien laufen.
+es=La música del juego se desvanece mientras suena tu contenido.
+nb=Spillets musikk tones ut mens mediene dine spiller.
+nl=De muziek van de game vervaagt zolang je media speelt.
+sv=Spelets musik tonas ut medan dina medier spelas.
+da=Spillets musik tones ud, mens dine medier spiller.
+ru=Музыка игры затихает, пока играют ваши медиа.
+uk=Музика гри стихає, поки грають ваші медіа.
+zh=播放你的媒体时，游戏音乐淡出。
+
+en=MUSIC FADE
+fr=FONDU MUSIQUE
+it=DISSOLVENZA MUSICA
+de=MUSIKÜBERGANG
+es=FUNDIDO DE MÚSICA
+nb=MUSIKKTONING
+nl=OVERGANG MUZIEK
+sv=MUSIKTONING
+da=MUSIKOVERGANG
+ru=ЗАТУХАНИЕ МУЗЫКИ
+uk=ЗГАСАННЯ МУЗИКИ
+zh=音乐渐变
+
+en=How fast the game's music fades.
+fr=Vitesse à laquelle la musique du jeu s'efface.
+it=Velocità con cui sfuma la musica del gioco.
+de=Wie schnell die Musik des Spiels ausgeblendet wird.
+es=Rapidez con la que se desvanece la música del juego.
+nb=Hvor fort spillets musikk tones ut.
+nl=Hoe snel de muziek van de game vervaagt.
+sv=Hur snabbt spelets musik tonas ut.
+da=Hvor hurtigt spillets musik tones ud.
+ru=Как быстро затихает музыка игры.
+uk=Як швидко стихає музика гри.
+zh=游戏音乐淡出的速度。
