@@ -1,5 +1,7 @@
 # MEDIA MIX
 
+Disabled by default. Enable MEDIA MIX in the manager to let it adjust other programs' volume.
+
 Music you play in other programs (a music player, a browser) follows the action: one volume while you
 sneak, one in combat (a guard knows where you are), one once no enemies are left in the area, one in
 menus. It fades between them. While your media plays, the game's own soundtrack fades out (a switch).

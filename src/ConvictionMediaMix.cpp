@@ -144,7 +144,7 @@ const Sig kSigs[] = {
 // ---------------------------------------------------------------------------------------------
 constexpr int kMaxNames = 96;
 struct Config {
-    bool enabled = true;
+    bool enabled = false;
     float stealth = 40.0f, combat = 100.0f, clear = 100.0f, menu = 100.0f;  // % of each program's volume
     float fade = 2.0f;        // s for a full 0..100 swing
     float combatFade = 0.5f;  // s, going into combat
@@ -181,7 +181,7 @@ int ParseNames(const char* s, char (*out)[64]) {
 void LoadConfig() {
     snprintf(g_ini, sizeof(g_ini), "%s\\ConvictionMediaMix.ini", g_dir);
     Config c;
-    c.enabled = GetPrivateProfileIntA("MAIN", "Enable", 1, g_ini) != 0;
+    c.enabled = GetPrivateProfileIntA("MAIN", "Enable", 0, g_ini) != 0;
     c.log = GetPrivateProfileIntA("MAIN", "Log", 1, g_ini) != 0;
     c.stealth = Clamp(ReadFloat("Media", "Stealth", 40.0f), 0.0f, 100.0f);
     c.combat = Clamp(ReadFloat("Media", "Combat", 100.0f), 0.0f, 100.0f);
