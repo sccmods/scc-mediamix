@@ -79,7 +79,7 @@ void ResolveAddresses() {  //                   retail 1.04   Ubisoft 2015
     VT_LevelInfo = scc::VA(0x01000FB4, 0x01000FEC);
     VT_WarriorPerception = scc::VA(0x0105094C, 0x010509B4);
     VT_UndercoverPerception = scc::VA(0x01050B04, 0x01050B6C);
-    g_exeEnd = scc::VA(0x01521000, 0x01522000);
+    g_exeEnd = 0x400000 + scc::GameImageSize(); // the running exe's end, Steam's included
     SIG_MusicBus = scc::VA(0x00472170, 0x00472716);
     SIG_SetBusCall = scc::VA(0x004721A5, 0x0047274B);
     SIG_MusicSlider = scc::VA(0x004D8051, 0x004D8450);
@@ -867,7 +867,7 @@ bool Install() {
         Log("Not available on %s", scc::BuildName(build));
         return false;
     }
-    bool ubi = build == scc::BUILD_UBI2015;
+    bool ubi = scc::UbiLayout(build);
     bool ok = true;
     for (const Sig& s : kSigs)
         if (!CheckBytes(*s.va + s.off, ubi && s.hexUbi ? s.hexUbi : s.hex)) {
